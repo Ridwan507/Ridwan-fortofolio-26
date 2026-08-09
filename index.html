@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#141413">
+    <title>Ridwan Solihin — Graphic Designer Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Syne -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                screens: {
+                    'xs': '380px',
+                    'sm': '640px',
+                    'md': '768px',
+                    'lg': '1024px',
+                    'xl': '1280px',
+                    '2xl': '1536px',
+                },
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#fcfcf9',
+                            card: '#ffffff',
+                            dark: '#141413',
+                            charcoal: '#242422',
+                            gold: '#b89243',
+                            'gold-light': '#d4af37',
+                            'gold-soft': '#f7f3e8',
+                            muted: '#71716a',
+                            border: '#e8e8e3',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #fcfcf9;
+            color: #141413;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* Gold Gradient Text Accent */
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #b89243 0%, #d4af37 50%, #99742a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-glow {
+            box-shadow: 0 0 25px -5px rgba(184, 146, 67, 0.15);
+        }
+
+        /* Image Zoom & Touch Effects */
+        .img-zoom-container {
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .img-zoom-container img {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (hover: hover) {
+            .img-zoom-container:hover img {
+                transform: scale(1.04);
+            }
+        }
+
+        /* Editorial subtle grid overlay */
+        .editorial-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(200, 200, 190, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(200, 200, 190, 0.1) 1px, transparent 1px);
+        }
+
+        @media (min-width: 768px) {
+            .editorial-grid {
+                background-size: 40px 40px;
+            }
+        }
+
+        /* Smooth Custom Scrollbar for Laptop */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fcfcf9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b89243;
+        }
+    </style>
+</head>
+<body class="editorial-grid antialiased selection:bg-brand-gold/20 selection:text-brand-dark min-h-screen flex flex-col justify-between">
+
+    <header class="sticky top-0 z-40 bg-brand-bg/95 backdrop-blur-md border-b border-brand-border/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex justify-between items-center">
+            
+            <!-- Brand Logo Mark -->
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3 group active:scale-95 transition-transform">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-dark text-brand-gold flex items-center justify-center font-display font-bold text-sm tracking-wider group-hover:scale-105 transition-transform shadow-sm">
+                    RS
+                </div>
+                <div>
+                    <span class="block font-display font-bold tracking-tight text-brand-dark text-sm sm:text-base leading-tight">RIDWAN SOLIHIN</span>
+                    <span class="block text-[9px] sm:text-[10px] font-semibold tracking-widest text-brand-gold uppercase">Graphic Designer</span>
+                </div>
+            </a>
+
+            <!-- Desktop / Laptop Navigation Menu -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-semibold tracking-widest text-brand-muted uppercase">
+                <a href="#profile" class="hover:text-brand-gold transition-colors py-1 flex items-center gap-1.5"><span class="text-brand-gold/60 text-[10px]">01</span> Profile</a>
+                <a href="#about" class="hover:text-brand-gold transition-colors py-1 flex items-center gap-1.5"><span class="text-brand-gold/60 text-[10px]">02</span> About</a>
+                <a href="#education" class="hover:text-brand-gold transition-colors py-1 flex items-center gap-1.5"><span class="text-brand-gold/60 text-[10px]">03</span> Education</a>
+                <a href="#skills" class="hover:text-brand-gold transition-colors py-1 flex items-center gap-1.5"><span class="text-brand-gold/60 text-[10px]">04</span> Skills</a>
+                <a href="#tshirts" class="hover:text-brand-gold transition-colors py-1 flex items-center gap-1.5"><span class="text-brand-gold/60 text-[10px]">05</span> T-Shirt Works</a>
+                <a href="#stickers" class="hover:text-brand-gold transition-colors py-1 flex items-center gap-1.5"><span class="text-brand-gold/60 text-[10px]">06</span> Stickers</a>
+            </nav>
+
+            <!-- CTA Button & Mobile Hamburger Toggle -->
+            <div class="flex items-center gap-2">
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-brand-dark text-white text-xs font-semibold tracking-wider hover:bg-brand-gold transition-all duration-300 shadow-sm active:scale-95">
+                    <span>GET IN TOUCH</span>
+                    <i class="fa-solid fa-arrow-right ml-2 text-[10px]"></i>
+                </a>
+
+                <!-- Mobile Hamburger Button for Android/iOS -->
+                <button 
+                    id="mobileMenuBtn"
+                    onclick="toggleMobileMenu()" 
+                    class="md:hidden w-10 h-10 rounded-full bg-white border border-brand-border flex items-center justify-center text-brand-dark active:bg-brand-gold-soft transition-colors"
+                    aria-label="Toggle Mobile Menu"
+                >
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Android / Mobile Drawer Overlay Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-brand-bg/98 border-b border-brand-border px-6 py-6 transition-all duration-300">
+            <div class="flex flex-col gap-4 text-sm font-semibold tracking-wider uppercase text-brand-dark">
+                <a href="#profile" onclick="toggleMobileMenu()" class="flex items-center justify-between py-2 border-b border-brand-border/50 text-brand-dark active:text-brand-gold">
+                    <span>01 — PROFILE</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-brand-gold"></i>
+                </a>
+                <a href="#about" onclick="toggleMobileMenu()" class="flex items-center justify-between py-2 border-b border-brand-border/50 text-brand-dark active:text-brand-gold">
+                    <span>02 — TENTANG SAYA</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-brand-gold"></i>
+                </a>
+                <a href="#education" onclick="toggleMobileMenu()" class="flex items-center justify-between py-2 border-b border-brand-border/50 text-brand-dark active:text-brand-gold">
+                    <span>03 — PENDIDIKAN</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-brand-gold"></i>
+                </a>
+                <a href="#skills" onclick="toggleMobileMenu()" class="flex items-center justify-between py-2 border-b border-brand-border/50 text-brand-dark active:text-brand-gold">
+                    <span>04 — KEAHLIAN</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-brand-gold"></i>
+                </a>
+                <a href="#tshirts" onclick="toggleMobileMenu()" class="flex items-center justify-between py-2 border-b border-brand-border/50 text-brand-dark active:text-brand-gold">
+                    <span>05 — T-SHIRT WORKS</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-brand-gold"></i>
+                </a>
+                <a href="#stickers" onclick="toggleMobileMenu()" class="flex items-center justify-between py-2 border-b border-brand-border/50 text-brand-dark active:text-brand-gold">
+                    <span>06 — STICKERS & LOGO</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-brand-gold"></i>
+                </a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="mt-2 w-full py-3 rounded-full bg-brand-dark text-white text-center text-xs font-bold tracking-widest uppercase">
+                    HUBUNGI SAYA
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-16 sm:pb-24 space-y-20 sm:space-y-28 lg:space-y-36 w-full">
+
+        <section id="profile" class="relative pt-2 sm:pt-6">
+            <!-- Top Tag -->
+            <div class="flex items-center gap-3 mb-4 sm:mb-6">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-widest bg-brand-gold/10 text-brand-gold border border-brand-gold/20 uppercase">
+                    01 — PROFILE
+                </span>
+                <span class="h-px w-8 sm:w-12 bg-brand-border"></span>
+                <span class="text-[10px] sm:text-xs font-bold tracking-widest text-brand-muted uppercase truncate">BISNIS DIGITAL & DESAIN GRAFIS</span>
+            </div>
+
+            <!-- Responsive Layout Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Left Column: Typography Showcase -->
+                <div class="lg:col-span-7 space-y-4 sm:space-y-6 text-left">
+                    <div class="inline-block border-b-2 border-brand-gold pb-1">
+                        <p class="text-xs sm:text-sm tracking-[0.25em] font-bold uppercase text-brand-gold">
+                            DESAIN GRAFIS
+                        </p>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl xs:text-5xl sm:text-7xl lg:text-8xl tracking-tight text-brand-dark leading-[0.95] break-words">
+                        RIDWAN <br/>
+                        <span class="gold-gradient-text">SOLIHIN</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base lg:text-lg text-brand-muted max-w-xl font-normal leading-relaxed pt-1 sm:pt-2">
+                        Desainer Grafis bertalenta & mahasiswa Bisnis Digital yang memadukan estetika visual modern, fungsionalitas, serta kreativitas dalam setiap karya branding dan apparel.
+                    </p>
+
+                    <!-- Responsive Badges -->
+                    <div class="pt-2 sm:pt-4 flex flex-wrap gap-2 sm:gap-3">
+                        <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-brand-border shadow-sm text-xs font-semibold text-brand-charcoal">
+                            <i class="fa-solid fa-shirt text-brand-gold"></i> T-Shirt Design
+                        </div>
+                        <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-brand-border shadow-sm text-xs font-semibold text-brand-charcoal">
+                            <i class="fa-solid fa-note-sticky text-brand-gold"></i> Sticker & Logo Design
+                        </div>
+                        <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-brand-border shadow-sm text-xs font-semibold text-brand-charcoal">
+                            <i class="fa-solid fa-mobile-screen text-brand-gold"></i> Canva & PixelLab
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Profile Photo Card -->
+                <div class="lg:col-span-5 relative mt-4 lg:mt-0">
+                    <div class="relative mx-auto max-w-xs sm:max-w-md lg:max-w-none">
+                        <!-- Frame Backdrop Glow -->
+                        <div class="absolute -inset-2 sm:-inset-3 bg-gradient-to-tr from-brand-gold/20 via-transparent to-brand-gold/10 rounded-3xl blur-sm -z-10"></div>
+                        <div class="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 w-3/4 h-3/4 border-2 border-brand-gold/30 rounded-3xl -z-10"></div>
+
+                        <!-- Profile Photo Card -->
+                        <div class="bg-white p-2.5 sm:p-4 rounded-3xl border border-brand-border shadow-xl gold-border-glow overflow-hidden group">
+                            <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-brand-bg">
+                                <img 
+                                    src="https://cdn.phototourl.com/free/2026-08-09-5c78a5e1-e11a-4c36-b4a9-936cfcd8fa03.jpg" 
+                                    alt="Foto Profil Ridwan Solihin" 
+                                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x750/f4f4f0/141413?text=Ridwan+Solihin';"
+                                />
+                                <!-- Image Overlay Badge -->
+                                <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 p-2.5 sm:p-3 bg-brand-dark/85 backdrop-blur-md rounded-xl border border-white/10 text-white flex justify-between items-center">
+                                    <div>
+                                        <p class="text-xs font-bold tracking-wide">RIDWAN SOLIHIN</p>
+                                        <p class="text-[9px] sm:text-[10px] text-brand-gold uppercase tracking-wider">Graphic Designer</p>
+                                    </div>
+                                    <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-brand-gold/20 border border-brand-gold/40 flex items-center justify-center text-brand-gold text-xs">
+                                        <i class="fa-solid fa-check text-[10px]"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="relative pt-2">
+            <div class="bg-white rounded-2xl sm:rounded-3xl border border-brand-border p-6 sm:p-10 lg:p-14 shadow-sm relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 sm:w-40 h-32 sm:h-40 bg-brand-gold-soft rounded-bl-full -z-0 opacity-60"></div>
+                
+                <div class="relative z-10 max-w-4xl">
+                    <div class="flex items-center gap-3 mb-4 sm:mb-6">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-widest bg-brand-gold/10 text-brand-gold border border-brand-gold/20 uppercase">
+                            02 — TENTANG SAYA
+                        </span>
+                        <span class="h-px w-8 sm:w-12 bg-brand-border"></span>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-dark tracking-tight mb-6 sm:mb-8 uppercase">
+                        TENTANG SAYA
+                    </h2>
+
+                    <!-- Exact Requested Copy with Editorial Accent -->
+                    <div class="border-l-3 sm:border-l-4 border-brand-gold pl-4 sm:pl-8 py-1 sm:py-2">
+                        <p class="text-base sm:text-xl lg:text-2xl text-brand-charcoal font-medium leading-relaxed sm:leading-relaxed tracking-wide">
+                            "Saya adalah pribadi yang memiliki semangat untuk terus belajar, berkembang, dan mencoba hal-hal baru. Saya memiliki ketertarikan pada dunia desain grafis dan senang menuangkan ide serta kreativitas ke dalam karya visual. Saya terbiasa menggunakan Canva dan PixelLab untuk membuat dan mengedit desain seperti kaos, stiker, foto profil, serta berbagai kebutuhan visual lainnya."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="relative pt-2">
+            <div class="flex items-center gap-3 mb-4 sm:mb-6">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-widest bg-brand-gold/10 text-brand-gold border border-brand-gold/20 uppercase">
+                    03 — RIWAYAT PENDIDIKAN
+                </span>
+                <span class="h-px w-8 sm:w-12 bg-brand-border"></span>
+            </div>
+
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-dark tracking-tight mb-8 sm:mb-12 uppercase">
+                RIWAYAT PENDIDIKAN
+            </h2>
+
+            <!-- Timeline Layout for Mobile & Laptop -->
+            <div class="relative border-l-2 border-brand-border ml-3 sm:ml-8 pl-6 sm:pl-12 space-y-8 sm:space-y-12">
+                <!-- Education Item 1 -->
+                <div class="relative group">
+                    <div class="absolute -left-[31px] sm:-left-[57px] top-1.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white border-3 sm:border-4 border-brand-gold group-hover:scale-125 transition-transform duration-300"></div>
+                    
+                    <div class="bg-white p-5 sm:p-8 rounded-2xl border border-brand-border shadow-sm group-hover:border-brand-gold/40 transition-colors">
+                        <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md bg-brand-gold-soft text-brand-gold font-display font-extrabold text-base sm:text-xl tracking-wider mb-2">
+                            2022–2024
+                        </span>
+                        <h3 class="font-display font-bold text-lg sm:text-2xl text-brand-dark mt-1">
+                            MAN 3 TANGERANG
+                        </h3>
+                        <p class="text-xs sm:text-sm text-brand-muted mt-1 font-medium">Pendidikan Menengah Atas</p>
+                    </div>
+                </div>
+
+                <!-- Education Item 2 -->
+                <div class="relative group">
+                    <div class="absolute -left-[31px] sm:-left-[57px] top-1.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white border-3 sm:border-4 border-brand-gold group-hover:scale-125 transition-transform duration-300"></div>
+                    
+                    <div class="bg-white p-5 sm:p-8 rounded-2xl border border-brand-border shadow-sm group-hover:border-brand-gold/40 transition-colors">
+                        <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md bg-brand-gold-soft text-brand-gold font-display font-extrabold text-base sm:text-xl tracking-wider mb-2">
+                            2025
+                        </span>
+                        <h3 class="font-display font-bold text-lg sm:text-2xl text-brand-dark mt-1">
+                            Institut Teknologi dan Bisnis Bina Sarana Global
+                        </h3>
+                        <div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-brand-bg text-brand-charcoal text-xs sm:text-sm font-semibold border border-brand-border">
+                            <i class="fa-solid fa-graduation-cap text-brand-gold"></i>
+                            Program Studi Bisnis Digital
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="relative pt-2">
+            <div class="flex items-center gap-3 mb-4 sm:mb-6">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-widest bg-brand-gold/10 text-brand-gold border border-brand-gold/20 uppercase">
+                    04 — KEAHLIAN UTAMA
+                </span>
+                <span class="h-px w-8 sm:w-12 bg-brand-border"></span>
+            </div>
+
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-dark tracking-tight mb-8 sm:mb-10 uppercase">
+                KEAHLIAN UTAMA
+            </h2>
+
+            <!-- 2 x 2 Card Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
+                <!-- Skill 01 -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-brand-border shadow-sm hover:shadow-md hover:border-brand-gold/50 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4 sm:mb-6">
+                            <span class="font-display font-bold text-2xl sm:text-3xl text-brand-gold/40 group-hover:text-brand-gold transition-colors">01</span>
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-brand-gold-soft flex items-center justify-center text-brand-gold text-lg sm:text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-shirt"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-brand-dark mb-2 sm:mb-3 group-hover:text-brand-gold transition-colors">
+                            DESAIN KAOS
+                        </h3>
+                        <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                            Mampu membuat dan mengedit desain kaos dengan mengatur gambar, tulisan, warna, dan posisi desain sesuai konsep yang diinginkan.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 sm:pt-4 border-t border-brand-border/60 flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-brand-gold uppercase tracking-wider">
+                        <span>Apparel Graphic</span>
+                        <i class="fa-solid fa-angle-right text-[9px]"></i>
+                    </div>
+                </div>
+
+                <!-- Skill 02 -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-brand-border shadow-sm hover:shadow-md hover:border-brand-gold/50 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4 sm:mb-6">
+                            <span class="font-display font-bold text-2xl sm:text-3xl text-brand-gold/40 group-hover:text-brand-gold transition-colors">02</span>
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-brand-gold-soft flex items-center justify-center text-brand-gold text-lg sm:text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-note-sticky"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-brand-dark mb-2 sm:mb-3 group-hover:text-brand-gold transition-colors">
+                            DESAIN STIKER
+                        </h3>
+                        <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                            Mampu membuat dan mengedit desain stiker menggunakan PixelLab dan Canva dengan mengatur gambar, teks, warna, dan komposisi.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 sm:pt-4 border-t border-brand-border/60 flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-brand-gold uppercase tracking-wider">
+                        <span>PixelLab & Canva</span>
+                        <i class="fa-solid fa-angle-right text-[9px]"></i>
+                    </div>
+                </div>
+
+                <!-- Skill 03 -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-brand-border shadow-sm hover:shadow-md hover:border-brand-gold/50 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4 sm:mb-6">
+                            <span class="font-display font-bold text-2xl sm:text-3xl text-brand-gold/40 group-hover:text-brand-gold transition-colors">03</span>
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-brand-gold-soft flex items-center justify-center text-brand-gold text-lg sm:text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-brand-dark mb-2 sm:mb-3 group-hover:text-brand-gold transition-colors">
+                            EDITING FOTO & GAMBAR
+                        </h3>
+                        <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                            Mampu melakukan pengeditan dan penyempurnaan gambar, seperti mengganti teks, mengubah warna, menghapus atau menambahkan elemen, serta menyesuaikan tampilan visual.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 sm:pt-4 border-t border-brand-border/60 flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-brand-gold uppercase tracking-wider">
+                        <span>Image Retouching</span>
+                        <i class="fa-solid fa-angle-right text-[9px]"></i>
+                    </div>
+                </div>
+
+                <!-- Skill 04 -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-brand-border shadow-sm hover:shadow-md hover:border-brand-gold/50 transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4 sm:mb-6">
+                            <span class="font-display font-bold text-2xl sm:text-3xl text-brand-gold/40 group-hover:text-brand-gold transition-colors">04</span>
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-brand-gold-soft flex items-center justify-center text-brand-gold text-lg sm:text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-user-gear"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-brand-dark mb-2 sm:mb-3 group-hover:text-brand-gold transition-colors">
+                            DESAIN PROFIL
+                        </h3>
+                        <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                            Mampu membuat dan mengedit foto profil serta desain visual sederhana dengan mengatur gambar, teks, warna, dan elemen agar terlihat lebih menarik.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 sm:pt-4 border-t border-brand-border/60 flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-brand-gold uppercase tracking-wider">
+                        <span>Personal Branding</span>
+                        <i class="fa-solid fa-angle-right text-[9px]"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tshirts" class="relative pt-2">
+            <div class="flex items-center gap-3 mb-4 sm:mb-6">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-widest bg-brand-gold/10 text-brand-gold border border-brand-gold/20 uppercase">
+                    05 — SELECTED WORKS
+                </span>
+                <span class="h-px w-8 sm:w-12 bg-brand-border"></span>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-3 sm:gap-4">
+                <div>
+                    <span class="text-[10px] sm:text-xs font-bold text-brand-gold uppercase tracking-widest block mb-1">Portfolio Apparel Designer</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-brand-dark tracking-tight">
+                        T-SHIRT DESIGN
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-brand-muted max-w-xs">
+                    Koleksi karya desain kaos pilihan dengan eksplorasi tipografi, artwork, dan susunan elemen visual yang berkarakter.
+                </p>
+            </div>
+
+            <!-- Responsive Apparel Showcase Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+                
+                <!-- HERO T-SHIRT (T-Shirt 1 - Focal Point) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-brand-border p-5 sm:p-8 shadow-sm flex flex-col justify-between hover:border-brand-gold/40 transition-all duration-300 group">
+                    <div>
+                        <div class="flex justify-between items-center mb-3 sm:mb-4">
+                            <span class="px-2.5 py-1 rounded-full bg-brand-dark text-white text-[10px] sm:text-[11px] font-bold tracking-wider uppercase">01 — HERO FEATURE</span>
+                            <span class="text-[10px] sm:text-xs font-semibold text-brand-gold">Apparel Collection</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-brand-dark mb-1">T-Shirt Design — Concept 01</h3>
+                        <p class="text-[11px] sm:text-xs text-brand-muted mb-4 sm:mb-6">Ketuk/klik gambar untuk melihat detail artwork secara penuh</p>
+
+                        <!-- T-Shirt Image Container -->
+                        <div 
+                            class="img-zoom-container rounded-2xl bg-brand-bg border border-brand-border/80 p-4 sm:p-6 cursor-pointer flex items-center justify-center relative min-h-[280px] xs:min-h-[340px] sm:min-h-[440px] active:scale-[0.99] transition-transform"
+                            onclick="openLightbox('https://cdn.phototourl.com/free/2026-08-09-68366319-aa46-4eb1-bdc5-8d660a6f4e65.jpg', '01 — T-Shirt Design')"
+                        >
+                            <img 
+                                src="https://cdn.phototourl.com/free/2026-08-09-68366319-aa46-4eb1-bdc5-8d660a6f4e65.jpg" 
+                                alt="01 - T-Shirt Design" 
+                                class="max-h-[320px] xs:max-h-[380px] sm:max-h-[420px] w-auto object-contain drop-shadow-md"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x700/f4f4f0/141413?text=T-Shirt+1';"
+                            />
+                            <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-brand-dark/80 text-white flex items-center justify-center text-xs opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 sm:mt-6 flex items-center justify-between text-[11px] sm:text-xs text-brand-muted border-t border-brand-border pt-3 sm:pt-4">
+                        <span class="font-medium text-brand-charcoal truncate">Original Artwork Preservation</span>
+                        <span class="text-brand-gold font-bold ml-2">100% Original</span>
+                    </div>
+                </div>
+
+                <!-- SECONDARY T-SHIRTS (T-Shirt 2 & T-Shirt 3 Stacked) -->
+                <div class="lg:col-span-5 flex flex-col gap-6 sm:gap-8">
+                    
+                    <!-- T-Shirt 2 Card -->
+                    <div class="bg-white rounded-2xl sm:rounded-3xl border border-brand-border p-5 sm:p-6 shadow-sm hover:border-brand-gold/40 transition-all duration-300 group flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2.5">
+                                <span class="px-2 py-0.5 rounded-full bg-brand-gold-soft text-brand-gold text-[10px] font-bold tracking-wider uppercase">02 — DESIGN</span>
+                                <span class="text-[10px] sm:text-[11px] font-medium text-brand-muted">Apparel Design</span>
+                            </div>
+                            <h4 class="font-display font-bold text-base sm:text-lg text-brand-dark mb-3">T-Shirt Design — Concept 02</h4>
+
+                            <div 
+                                class="img-zoom-container rounded-xl sm:rounded-2xl bg-brand-bg border border-brand-border/80 p-3 sm:p-4 cursor-pointer flex items-center justify-center relative min-h-[180px] xs:min-h-[220px] active:scale-[0.99] transition-transform"
+                                onclick="openLightbox('https://cdn.phototourl.com/free/2026-08-09-8eacc56d-0aeb-4eb4-81ac-a15bf4d59e60.jpg', '02 — T-Shirt Design')"
+                            >
+                                <img 
+                                    src="https://cdn.phototourl.com/free/2026-08-09-8eacc56d-0aeb-4eb4-81ac-a15bf4d59e60.jpg" 
+                                    alt="02 - T-Shirt Design" 
+                                    class="max-h-[200px] sm:max-h-[240px] w-auto object-contain drop-shadow-sm"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/500x500/f4f4f0/141413?text=T-Shirt+2';"
+                                />
+                                <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-dark/80 text-white flex items-center justify-center text-[10px] opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <i class="fa-solid fa-expand"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- T-Shirt 3 Card -->
+                    <div class="bg-white rounded-2xl sm:rounded-3xl border border-brand-border p-5 sm:p-6 shadow-sm hover:border-brand-gold/40 transition-all duration-300 group flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center mb-2.5">
+                                <span class="px-2 py-0.5 rounded-full bg-brand-gold-soft text-brand-gold text-[10px] font-bold tracking-wider uppercase">03 — DESIGN</span>
+                                <span class="text-[10px] sm:text-[11px] font-medium text-brand-muted">Apparel Design</span>
+                            </div>
+                            <h4 class="font-display font-bold text-base sm:text-lg text-brand-dark mb-3">T-Shirt Design — Concept 03</h4>
+
+                            <div 
+                                class="img-zoom-container rounded-xl sm:rounded-2xl bg-brand-bg border border-brand-border/80 p-3 sm:p-4 cursor-pointer flex items-center justify-center relative min-h-[180px] xs:min-h-[220px] active:scale-[0.99] transition-transform"
+                                onclick="openLightbox('https://cdn.phototourl.com/free/2026-08-09-3ab9dcb6-84c9-4c85-bb36-b9963c02e329.jpg', '03 — T-Shirt Design')"
+                            >
+                                <img 
+                                    src="https://cdn.phototourl.com/free/2026-08-09-3ab9dcb6-84c9-4c85-bb36-b9963c02e329.jpg" 
+                                    alt="03 - T-Shirt Design" 
+                                    class="max-h-[200px] sm:max-h-[240px] w-auto object-contain drop-shadow-sm"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/500x500/f4f4f0/141413?text=T-Shirt+3';"
+                                />
+                                <div class="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-brand-dark/80 text-white flex items-center justify-center text-[10px] opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <i class="fa-solid fa-expand"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section id="stickers" class="relative pt-2">
+            <div class="flex items-center gap-3 mb-4 sm:mb-6">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-widest bg-brand-gold/10 text-brand-gold border border-brand-gold/20 uppercase">
+                    06 — BRANDING & STICKER
+                </span>
+                <span class="h-px w-8 sm:w-12 bg-brand-border"></span>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
+                <div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-brand-dark tracking-tight uppercase">
+                        STICKER & LOGO DESIGN
+                    </h2>
+                </div>
+                <!-- Requested Tag Labels -->
+                <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                    <span class="px-2.5 py-1 rounded-full bg-brand-dark text-white text-[10px] sm:text-xs font-bold tracking-wider uppercase">GRAPHIC DESIGN</span>
+                    <span class="px-2.5 py-1 rounded-full bg-brand-gold-soft text-brand-gold border border-brand-gold/30 text-[10px] sm:text-xs font-bold tracking-wider uppercase">STICKER DESIGN</span>
+                    <span class="px-2.5 py-1 rounded-full bg-white text-brand-charcoal border border-brand-border text-[10px] sm:text-xs font-bold tracking-wider uppercase">LOGO DESIGN</span>
+                </div>
+            </div>
+
+            <!-- Sticker / Logo Showcase Card -->
+            <div class="bg-white rounded-2xl sm:rounded-3xl border border-brand-border p-5 sm:p-8 lg:p-10 shadow-sm hover:shadow-md transition-all">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+                    
+                    <div class="lg:col-span-7">
+                        <div 
+                            class="img-zoom-container rounded-xl sm:rounded-2xl bg-brand-bg border border-brand-border/80 p-4 sm:p-6 cursor-pointer flex items-center justify-center relative min-h-[250px] xs:min-h-[300px] sm:min-h-[380px] active:scale-[0.99] transition-transform"
+                            onclick="openLightbox('https://cdn.phototourl.com/free/2026-08-09-904c534e-8a8e-4765-b04c-b7dfdf5e5e44.jpg', 'Sticker & Logo Design')"
+                        >
+                            <img 
+                                src="https://cdn.phototourl.com/free/2026-08-09-904c534e-8a8e-4765-b04c-b7dfdf5e5e44.jpg" 
+                                alt="Sticker dan Logo Design Ridwan Solihin" 
+                                class="max-h-[280px] sm:max-h-[380px] w-auto object-contain"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x600/f4f4f0/141413?text=Sticker+and+Logo';"
+                            />
+                            <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-brand-dark/80 text-white flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-4 sm:space-y-6">
+                        <div class="inline-block px-2.5 py-1 rounded-md bg-brand-gold-soft text-brand-gold font-bold text-[10px] sm:text-xs tracking-wider uppercase">
+                            Visual Branding Showcase
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-3xl text-brand-dark">
+                            Eksplorasi Stiker & Elemen Branding
+                        </h3>
+                        <p class="text-brand-muted text-xs sm:text-sm leading-relaxed">
+                            Penyusunan komponen visual, komposisi warna, dan tipografi khusus yang dirancang dengan presisi untuk kebutuhan stiker promo, merchandise, hingga identitas logo visual.
+                        </p>
+
+                        <div class="pt-3 sm:pt-4 border-t border-brand-border space-y-2.5 sm:space-y-3">
+                            <div class="flex items-center gap-3 text-xs font-semibold text-brand-charcoal">
+                                <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-brand-gold/10 text-brand-gold flex items-center justify-center text-[10px] shrink-0">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <span>High Precision Vector & Composition</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs font-semibold text-brand-charcoal">
+                                <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-brand-gold/10 text-brand-gold flex items-center justify-center text-[10px] shrink-0">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <span>Optimized for Print & Digital Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="relative pt-4">
+            <div class="bg-brand-dark rounded-2xl sm:rounded-3xl text-white p-8 sm:p-14 lg:p-16 text-center relative overflow-hidden shadow-2xl">
+                <!-- Background Decorative Glow -->
+                <div class="absolute top-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10 max-w-2xl mx-auto space-y-5 sm:space-y-6">
+                    
+                    <!-- Decorative Camera Motif Motif Element -->
+                    <div class="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/10 border border-white/20 text-brand-gold text-xl sm:text-2xl mb-1 hover:rotate-12 transition-transform">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl tracking-tight leading-tight uppercase">
+                        MARI BEKERJA SAMA <br/>
+                        <span class="gold-gradient-text">DAN BERKARYA!</span>
+                    </h2>
+
+                    <div class="pt-1">
+                        <p class="font-display font-bold text-lg sm:text-xl tracking-wider text-white uppercase">RIDWAN SOLIHIN</p>
+                        <p class="text-[10px] sm:text-xs font-bold tracking-widest text-brand-gold uppercase mt-0.5">GRAPHIC DESIGN</p>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-neutral-400 max-w-md mx-auto pt-1">
+                        Siap membantu mewujudkan ide visual, kaos, stiker, dan branding profil Anda dengan pendekatan desain modern dan profesional.
+                    </p>
+
+                    <!-- Contact Action Button -->
+                    <div class="pt-4 sm:pt-6 flex flex-wrap justify-center gap-3">
+                        <button 
+                            onclick="copyContactInfo()"
+                            class="px-5 sm:px-6 py-3 rounded-full bg-brand-gold text-brand-dark font-bold text-xs tracking-wider uppercase hover:bg-white active:scale-95 transition-all flex items-center gap-2 shadow-lg"
+                        >
+                            <i class="fa-solid fa-copy"></i>
+                            <span id="copyBtnText">Salin Informasi Kontak</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-brand-border bg-white py-6 sm:py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left text-xs text-brand-muted">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-brand-dark">RIDWAN SOLIHIN</span>
+                <span>— Professional Graphic Design Portfolio</span>
+            </div>
+            <p>© 2026 Ridwan Solihin. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="lightbox" class="fixed inset-0 z-50 bg-brand-dark/95 backdrop-blur-xl hidden flex flex-col items-center justify-center p-4 sm:p-8 transition-opacity duration-300">
+        <button 
+            onclick="closeLightbox()"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 text-white text-lg sm:text-xl hover:bg-brand-gold hover:text-brand-dark active:scale-90 transition-all flex items-center justify-center z-50"
+            aria-label="Close Preview"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="max-w-4xl max-h-[75vh] sm:max-h-[80vh] relative flex items-center justify-center p-2 my-auto">
+            <img id="lightboxImg" src="" alt="Enlarged Artwork" class="max-h-[70vh] sm:max-h-[75vh] w-auto object-contain rounded-xl shadow-2xl" />
+        </div>
+
+        <p id="lightboxCaption" class="mt-2 sm:mt-4 text-xs sm:text-sm font-display font-bold text-brand-gold tracking-widest uppercase text-center px-4"></p>
+        <p class="text-[10px] sm:text-xs text-neutral-400 mt-1">Ketuk tombol X atau klik di luar gambar untuk menutup</p>
+    </div>
+
+    <script>
+        // Mobile Navigation Drawer Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('mobileMenuIcon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        // Touch & Desktop Responsive Lightbox Functions
+        function openLightbox(imgUrl, caption) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+
+            lightboxImg.src = imgUrl;
+            lightboxCaption.textContent = caption;
+
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close lightbox on ESC key for Laptops
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Close when clicking outside on Android/Mobile backdrop
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // Copy Contact Information
+        function copyContactInfo() {
+            const textToCopy = "Ridwan Solihin - Graphic Designer | Program Studi Bisnis Digital";
+            
+            // Clipboard fallback for iframe/Android/Laptop
+            const tempInput = document.createElement("input");
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            // Toast feedback UI inside button
+            const btnText = document.getElementById('copyBtnText');
+            const originalText = btnText.textContent;
+            btnText.textContent = "Tersalin ke Clipboard!";
+            
+            setTimeout(() => {
+                btnText.textContent = originalText;
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
